@@ -11,15 +11,53 @@ class FormulaireEtudiant extends StatefulWidget {
 
 class _FormulaireEtudiantState extends State<FormulaireEtudiant> {
   bool isChecked = false; // Variable pour l'état de la case à cocher
-  File? Img;
+  File? Img1;
+  File? Img2;
+
+  bool isSelected1 = false;
+  bool isSelected2 = false;
   // fonction pour prendre une image de la gallery
-  Future _pickToGalllery(int index) async {
+  Future _pickToGalllery1() async {
     final returnedImg =
         await ImagePicker().pickImage(source: ImageSource.gallery);
     if (returnedImg == null) return;
 
     setState(() {
-      Img = File(returnedImg!.path);
+      isSelected1 = true;
+      Img1 = File(returnedImg!.path);
+    });
+  }
+
+  Future _pickToGalllery2() async {
+    final returnedImg =
+        await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (returnedImg == null) return;
+
+    setState(() {
+      isSelected2 = true;
+      Img2 = File(returnedImg!.path);
+    });
+  }
+
+  Future _pickToCam1() async {
+    final returnedImg =
+        await ImagePicker().pickImage(source: ImageSource.camera);
+    if (returnedImg == null) return;
+
+    setState(() {
+      isSelected1 = true;
+      Img1 = File(returnedImg!.path);
+    });
+  }
+
+  Future _pickToCam2() async {
+    final returnedImg =
+        await ImagePicker().pickImage(source: ImageSource.camera);
+    if (returnedImg == null) return;
+
+    setState(() {
+      isSelected2 = true;
+      Img2 = File(returnedImg!.path);
     });
   }
 
@@ -125,49 +163,154 @@ class _FormulaireEtudiantState extends State<FormulaireEtudiant> {
             // Téléchargement des documents
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 10.0),
-              child: Text('Téléchargez une photo de votre carte d\'identité'),
-            ),
-            Container(
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey, width: 1),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      // Ajouter la logique pour prendre ou télécharger la photo ici
-                    },
-                    child:
-                        Text('Prendre une photo / Choisir depuis la galerie'),
-                  ),
-                ],
+              child: Text(
+                'Téléchargez une photo de votre carte d\'identité',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
 
+            isSelected1
+                ? Center(
+                    child: Column(
+                      children: [
+                        Container(
+                          width: MediaQuery.of(context).size.width * 0.55,
+                          height: 100,
+                          child: Image.file(
+                            Img1!,
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(5),
+                          child: InkWell(
+                            onTap: () {
+                              setState(() {
+                                isSelected1 = false;
+                              });
+                            },
+                            child: Text('Prendre une autre photo'),
+                          ),
+                        )
+                      ],
+                    ),
+                  )
+                : Container(
+                    padding: EdgeInsets.all(10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        Column(
+                          children: [
+                            ElevatedButton(
+                                onPressed: () {
+                                  _pickToCam1();
+                                },
+                                child: Icon(
+                                  Icons.photo_camera,
+                                  size: 40,
+                                )),
+                            Text(
+                              'Appareil photo',
+                              style: TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.bold),
+                            )
+                          ],
+                        ),
+                        Column(
+                          children: [
+                            ElevatedButton(
+                                onPressed: () {
+                                  _pickToGalllery1();
+                                },
+                                child: Icon(Icons.photo, size: 40)),
+                            Text(
+                              'Galerie',
+                              style: TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.bold),
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+            SizedBox(
+              height: 10,
+            ),
+            Divider(
+              color: Colors.black,
+              height: 1,
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 10.0),
-              child: Text('Soumettez une photo personnelle'),
+              child: Text('Soumettez une photo personnelle',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
             ),
-            Container(
-              padding: EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey, width: 1),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      // Ajouter la logique pour prendre ou télécharger la photo ici
-                    },
-                    child:
-                        Text('Prendre une photo / Choisir depuis la galerie'),
+            isSelected2
+                ? Center(
+                    child: Column(
+                      children: [
+                        Container(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                          height: 100,
+                          child: Image.file(
+                            Img2!,
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(5),
+                          child: InkWell(
+                            onTap: () {
+                              setState(() {
+                                isSelected2 = false;
+                              });
+                            },
+                            child: Text('Prendre une autre photo'),
+                          ),
+                        )
+                      ],
+                    ),
+                  )
+                : Container(
+                    padding: EdgeInsets.all(10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        Column(
+                          children: [
+                            ElevatedButton(
+                                onPressed: () {
+                                  _pickToCam2();
+                                },
+                                child: Icon(
+                                  Icons.photo_camera,
+                                  size: 40,
+                                )),
+                            Text(
+                              'Appareil photo',
+                              style: TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.bold),
+                            )
+                          ],
+                        ),
+                        Column(
+                          children: [
+                            ElevatedButton(
+                                onPressed: () {
+                                  _pickToGalllery2();
+                                },
+                                child: Icon(Icons.photo, size: 40)),
+                            Text(
+                              'Galerie',
+                              style: TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.bold),
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
 
             // Confirmation
             Padding(
