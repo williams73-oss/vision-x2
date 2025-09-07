@@ -1,0 +1,2 @@
+C:/Users/ilbou/Desktop/williams project/vision-x/android/app/.cxx/Debug/1n72b551/x86/CMakeFiles/edit_cache.dir
+C:/Users/ilbou/Desktop/williams project/vision-x/android/app/.cxx/Debug/1n72b551/x86/CMakeFiles/rebuild_cache.dir

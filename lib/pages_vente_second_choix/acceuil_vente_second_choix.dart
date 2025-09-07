@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-class ConnexionPage extends StatefulWidget {
-  const ConnexionPage({super.key});
+class AcceuilVenteSecondChoix extends StatefulWidget{
+  const AcceuilVenteSecondChoix({super.key});
   @override
-  State<ConnexionPage> createState() {
-    return connexionPageState();
+  State<AcceuilVenteSecondChoix> createState() {
+    return AcceuilVenteSecondChoixState();
   }
 }
 
-class connexionPageState extends State<ConnexionPage> {
+class  AcceuilVenteSecondChoixState extends State<AcceuilVenteSecondChoix> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

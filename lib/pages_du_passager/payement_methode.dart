@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:vision_x/pages_du_passager/acceuil_payement.dart';
 
 class PayementMethode extends StatefulWidget {
   final String personId;
@@ -89,12 +90,16 @@ class _PayementMethodeState extends State<PayementMethode> {
                     ? null
                     : () {
                         // Rediriger vers une page de confirmation après validation
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => ConfirmationPage(),
-                          ),
-                        );
+                            Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => AcceuilPayement(
+      personId: widget.personId,
+      montant: widget.montant,
+      operateur: selectedOperator!,
+    ),
+  ),
+);
                       },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue,
@@ -117,52 +122,3 @@ class _PayementMethodeState extends State<PayementMethode> {
   }
 }
 
-class ConfirmationPage extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("Confirmation de Paiement"),
-        backgroundColor: Colors.blue,
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.check_circle, size: 100, color: Colors.green),
-              SizedBox(height: 20),
-              Text(
-                "Paiement réussi !",
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-              SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context); // Retour à la page précédente
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
-                  padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 5,
-                ),
-                child: Text(
-                  "Retour à l'accueil",
-                  style: TextStyle(fontSize: 18),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}

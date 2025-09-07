@@ -65,18 +65,18 @@ class choixdecomptestate extends State<ChoixDeCompte> {
                     children: [
                       Image.asset(
                         'assets/student_image.png', // Image pour le compte étudiant
-                        width: 40,
-                        height: 40,
+                        width: 150,
+                        height: 150,
                       ),
                     ],
                   ),
-                  SizedBox(width: 20), // Espace entre les images
+                  SizedBox(width: 20),
                   Column(
                     children: [
                       Image.asset(
                         'assets/business_image.png', // Image pour le compte professionnel
-                        width: 40,
-                        height: 40,
+                        width: 150,
+                        height: 150,
                       ),
                     ],
                   ),
@@ -170,7 +170,7 @@ class choixdecomptestate extends State<ChoixDeCompte> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Compte Professionnel',
+                            'Compte Pro',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,

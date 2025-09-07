@@ -1,7 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:vision_x/pages_primaires/choix_de_compte.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:vision_x/pages_primaires/login_Screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: 'https://wwkrvmpkjsuwvdwjxrle.supabase.co',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3a3J2bXBranN1d3Zkd2p4cmxlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMTgwMzUsImV4cCI6MjA2Nzg5NDAzNX0.CVI-DQMa9ohjl3q5MblMeHbpyTNR5XCPizDLvTysVSY',
+    authOptions: const FlutterAuthClientOptions(
+      authFlowType: AuthFlowType.pkce,
+    ),
+    realtimeClientOptions: const RealtimeClientOptions(
+      logLevel: RealtimeLogLevel.info,
+    ),
+    storageOptions: const StorageClientOptions(
+      retryAttempts: 10,
+    ),
+  );
   runApp(VisionXApp());
 }
 
@@ -16,139 +32,22 @@ class VisionXApp extends StatelessWidget {
   }
 }
 
-class LoginScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          // Arrière-plan coloré
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  Colors.black87,
-                  Colors.black54,
-                  Colors.black87
-                ], // Couleurs sombres respectées
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-              ),
-            ),
-          ),
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Profil avec cercle
-                  CircleAvatar(
-                    radius: 50,
-                    backgroundImage: AssetImage(
-                        'assets/profile.jpg'), // Remplace par ton image
-                  ),
-                  SizedBox(height: 20),
-                  Text(
-                    "VISION-X\nBURKINA FASO",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  SizedBox(height: 30),
 
-                  // Champ d'utilisateur
-                  TextField(
-                    style: TextStyle(color: Colors.white),
-                    decoration: InputDecoration(
-                      hintText: 'Nom d\'utilisateur',
-                      hintStyle: TextStyle(color: Colors.white70),
-                      filled: true,
-                      fillColor: Colors.white.withOpacity(0.2),
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30)),
-                      prefixIcon: Icon(Icons.person, color: Colors.white),
-                    ),
-                  ),
-                  SizedBox(height: 20),
+// import 'package:flutter/material.dart';
+// import 'package:vision_x/pages_primaires/login_Screen.dart';
+// void main() {{
+//   //// Pas besoin d'initialisation asynchrone sans Supabase
+//   runApp(VisionXApp());
+// }}
 
-                  // Champ de mot de passe
-                  TextField(
-                    obscureText: true,
-                    style: TextStyle(color: Colors.white),
-                    decoration: InputDecoration(
-                      hintText: 'Mot de passe',
-                      hintStyle: TextStyle(color: Colors.white70),
-                      filled: true,
-                      fillColor: Colors.white.withOpacity(0.2),
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30)),
-                      prefixIcon: Icon(Icons.lock, color: Colors.white),
-                    ),
-                  ),
-                  SizedBox(height: 10),
+// class VisionXApp extends StatelessWidget {
+//   const VisionXApp({super.key});
 
-                  // Lien "Mot de passe oublié"
-                  GestureDetector(
-                    onTap: () {},
-                    child: Text(
-                      "Mot de passe oublié ?",
-                      style: TextStyle(
-                        color: Colors.blueAccent,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 20),
-
-                  // Bouton de connexion
-                  ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                      minimumSize: Size(double.infinity, 50),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30)),
-                    ),
-                    child: Text("Se connecter"),
-                  ),
-                  SizedBox(height: 10),
-
-                  // Section pour la création de compte
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Pas de compte ? ",
-                        style: TextStyle(color: Colors.white),
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => ChoixDeCompte()),
-                          );
-                        },
-                        child: Text(
-                          "Créer un compte",
-                          style: TextStyle(
-                            color: Colors.blueAccent,
-                            decoration: TextDecoration.underline,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {{
+//     return MaterialApp(
+//       debugShowCheckedModeBanner: false,
+//       home: LoginScreen(),
+//     );
+//   }}
+// }
